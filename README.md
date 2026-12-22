@@ -82,7 +82,9 @@ flowchart LR
 
 **播放请求不经过 PHP 传输字节**：`stream.php` 校验令牌后只返回 `X-Accel-Redirect` 头，由 nginx 零拷贝发文件并支持 `Range`；本地已清理而存在 `s3_key` 时，302 跳转到对象存储（`s3_url_mode` 决定公开直链还是限时签名链接）。
 
-`backend/bin/daemon.php` 以独立计时器周期运行 8 类后台任务：RSS 抓取（`fetch_interval_min`，默认 30 分钟）、下载同步 120s、邮件 60s、字幕抽取 120s、remux 120s、S3 上传 120s、完成停种 60s、位图字幕 60s。间隔均可用 `--interval-*` 参数覆盖。前端 API 路由由 `backend/public/index.php` 注册；视频和字幕分别由 `stream.php`、`subtitle.php` 提供。
+`backend/bin/daemon.php` 以独立计时器周期运行 8 类后台任务：RSS 抓取（`fetch_interval_min`，默认 30 分钟）、下载同步 120s、邮件 60s、字幕抽取 120s、remux 120s、S3 上传 120s、完成停种 60s、位图字幕 60s。间隔均可用 `--interval-*` 参数覆盖。
+
+默认采用**并行调度**：主进程只做计时，每个任务 fork 出独立子进程执行（同一任务不会重叠；字幕抽取与位图字幕回收共用一条车道，避免同时写 `episode_subtitle`）。长任务（上传 / remux / OCR 起进程）不会再阻塞同步、抓取或停种。加 `--serial` 可切回单进程串行模式（排障用）；缺少 `pcntl` 扩展时自动退化为串行。前端 API 路由由 `backend/public/index.php` 注册；视频和字幕分别由 `stream.php`、`subtitle.php` 提供。
 
 > 修改 `src/Service/` 或 `src/Core/` 下的代码后，必须 `systemctl restart anime-daemon`，否则常驻进程仍在跑旧代码。
 

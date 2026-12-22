@@ -47,6 +47,12 @@ final class Database
         return self::$pdo;
     }
 
+    /** 断开连接：fork 前后使用，避免父子进程共享同一个 socket */
+    public static function reset(): void
+    {
+        self::$pdo = null;
+    }
+
     /** 执行并返回 PDOStatement */
     public static function run(string $sql, array $bind = []): \PDOStatement
     {

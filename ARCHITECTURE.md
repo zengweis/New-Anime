@@ -202,7 +202,7 @@ SubtitleService::extract()  ffmpeg -map 0:s:N -c:s webvtt（只 demux，0.48s/�
 | 重启常驻进程 | `systemctl restart anime-daemon`（**改 Service 代码后必须重启**） |
 | 日志 | `backend/storage/logs/`（daemon / sync / autodl / error / auth） |
 
-**daemon 循环**：抓取（`fetch_interval_min` 分钟，默认 30）· 同步 120s · 发信 60s · 字幕 120s · remux 120s。
+**daemon 循环**：抓取（`fetch_interval_min` 分钟，默认 30）· 同步 120s · 发信 60s · 字幕 120s · remux 120s。默认并行执行（每项任务 fork 子进程，主进程只做调度与回收）；`--serial` 可切回串行。
 
 ## 10. 已知限制与待办
 
