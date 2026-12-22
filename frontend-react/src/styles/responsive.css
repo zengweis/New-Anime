@@ -1,0 +1,445 @@
+/* ============================================================
+   响应式断点与播放器专用样式
+   ============================================================ */
+
+/* ---------------- 播放器：字幕叠加层 ---------------- */
+/*
+ * 覆盖整个播放器盒子，但不吃鼠标事件 —— 否则会挡住控制条。
+ * 图片自己是 absolute，位置与尺寸由 PGS 给的原坐标换算得到。
+ * z-index 在弹幕层之下（弹幕是"飘过"的内容，压在字幕上也正常）。
+ */
+.sub-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-subtitle);
+  pointer-events: none;
+  overflow: hidden;
+}
+.sub-overlay img {
+  position: absolute;
+  display: block;
+  image-rendering: auto;
+}
+
+/* ---------------- 播放器：弹幕层 ---------------- */
+.dm-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-danmaku);
+  pointer-events: none;
+}
+
+/* ---------------- 播放器：弹幕工具条 ---------------- */
+.dm-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/*
+ * 全站 .input 默认高 36px、.btn-sm 高 28px —— 直接并排会错开 8px。
+ * 这里强制压到 28px，行内严格对齐。
+ */
+.dm-input {
+  flex: 1 1 220px;
+  min-width: 180px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* 提示信息：一列排、行距统一 8px，避免多条各带 14px 外距叠成大空白 */
+.alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------------- 播放器：弹幕设置面板 ---------------- */
+.dm-cfg {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.dm-send-style {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  flex: 1 1 100%;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dm-send-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dm-send-color-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dm-send-color-row input[type='color'] {
+  width: 34px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.dm-mode-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dm-rng { width: 200px; }
+.dm-rng input[type='range'] { width: 100%; margin-top: 6px; }
+
+.dm-block {
+  flex: 1 1 260px;
+  min-width: 240px;
+}
+
+/* ---------------- 上传任务页：进度条 ---------------- */
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.3s ease;
+}
+.bar > i.indeterminate { animation: remux-indeterminate 1s ease-in-out infinite alternate; }
+@keyframes remux-indeterminate {
+  from { transform: translateX(0); }
+  to   { transform: translateX(230%); }
+}
+.bar.done > i { background: var(--ok); }
+.bar.bad  > i { background: var(--danger); }
+
+.warn-line {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* ---------------- 上传任务页：统计格 ---------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+.stats .stat {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  background: var(--surface);
+}
+.stats .stat-v {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.stats .stat-v .sub { font-size: 12px; font-weight: 400; color: var(--text-3); margin-left: 2px; }
+.stats .stat-k { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+/* ---------------- 存储占用对比条 ---------------- */
+.usage-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.usage-item { flex: 1 1 200px; min-width: 180px; }
+.usage-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.usage-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.usage-bar {
+  height: 6px;
+  background: var(--surface-2);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.usage-bar > div {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* ---------------- 许愿墙 ---------------- */
+.wish-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #14294a;
+  padding: 40px 32px 36px;
+  color: #fff;
+}
+.hero-title { font-size: 26px; font-weight: 600; letter-spacing: 1px; }
+.hero-sub { margin-top: 8px; color: #b9cbe2; }
+
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  background: #dbe7f5;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.9; }
+}
+
+.meteor {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(to left, #7db6f0, transparent);
+  border-radius: 2px;
+  opacity: 0;
+  transform: rotate(-24deg);
+  animation: shoot 6s ease-in infinite;
+}
+.m1 { top: 8%;  left: 60%; }
+.m2 { top: 22%; left: 78%; animation-delay: 2.4s; }
+.m3 { top: 40%; left: 90%; animation-delay: 4.2s; }
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(-24deg); }
+  3%   { opacity: 1; }
+  12%  { opacity: 0; transform: translate(-260px, 150px) rotate(-24deg); }
+  100% { opacity: 0; }
+}
+
+.wish-form { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+.wish-input {
+  flex: 1; min-width: 200px;
+  padding: 11px 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+.wish-input::placeholder { color: #8fa6c4; }
+.wish-input:focus { border-color: #5b9ad6; background: rgba(255, 255, 255, 0.14); }
+.wish-note { flex: 0.5; min-width: 160px; }
+.wish-btn {
+  padding: 11px 26px;
+  border: none; border-radius: var(--radius);
+  background: #5b9ad6;
+  color: #fff; font-size: 14px; font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.wish-btn:hover { background: #6fabe0; }
+.wish-btn:disabled { opacity: 0.6; cursor: default; }
+.hero-tip { margin-top: 14px; font-size: 12px; color: #7d95b5; }
+
+.wish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.wish-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  opacity: 0;
+  animation: rise 0.45s ease forwards;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.wish-card:hover { transform: translateY(-3px); border-color: var(--brand-line); }
+.wish-card.done { border-color: var(--ok); }
+.wish-card.wip { border-color: var(--warn); }
+.wish-card.rejected { border-color: var(--line-strong); opacity: 0.75; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.wish-name { font-size: 15px; font-weight: 600; word-break: break-all; }
+.wish-note-text { margin-top: 6px; font-size: 13px; color: var(--text-2); }
+.wish-meta { margin-top: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wish-result {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 12px; color: var(--text-2);
+}
+
+/* ---------------- 邀请码单元格 ---------------- */
+.code-cell {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: .5px;
+  color: var(--brand-dark);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  border-radius: 4px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.code-cell:hover { background: #dbe9f8; }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 820px) {
+  .admin-shell { flex-direction: column; }
+  .admin-side { width: 100%; display: flex; flex-wrap: wrap; gap: 3px; }
+  .admin-side .grp { width: 100%; padding: 8px 4px 2px; }
+  .stat-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav { overflow-x: auto; }
+  .topbar-inner { gap: 12px; padding: 0 14px; }
+  .wrap, .wrap-wide { padding: 0 14px; }
+
+  /* 个人主页：左栏收到上方，导航变成横排 */
+  .profile-body { flex-direction: column; }
+  .profile-side { width: 100%; }
+  .profile-nav { flex-direction: row; overflow-x: auto; }
+  .profile-nav button { width: auto; white-space: nowrap; }
+  .profile-sign { max-width: 100%; }
+  .profile-banner { height: 120px; }
+}
+
+@media (max-width: 560px) {
+  .wish-hero { padding: 28px 20px 26px; }
+  .hero-title { font-size: 22px; }
+  .dm-rng { width: 100%; }
+
+  .profile-head { padding: 0 14px 14px; gap: 12px; }
+  .profile-avatar { width: 84px; height: 84px; margin-top: -34px; }
+  .profile-avatar .initial { font-size: 30px; }
+  .profile-name { font-size: 18px; }
+  .profile-main .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+/* ---------------- 下载任务页（本轮优化） ---------------- */
+.dl-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.dl-search {
+  width: 220px;
+  max-width: 100%;
+}
+.seg-n {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  min-width: 20px;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.seg-item.on .seg-n { background: rgba(255, 255, 255, 0.24); color: #fff; }
+.dl-table { table-layout: fixed; }
+.dl-table .dl-name {
+  max-width: 100%;
+  min-width: 0;
+}
+.dl-progress-meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dl-table td, .dl-table th { box-sizing: border-box; }
+.dl-table th:nth-child(2) { min-width: 180px; }
+@media (max-width: 720px) {
+  .dl-search { width: 100%; }
+}
+
+/* ---------------- 上传任务页（本轮优化） ---------------- */
+.s3-auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.s3-table { table-layout: fixed; }
+.s3-table th:nth-child(3) { min-width: 220px; }
+.s3-auto .switch { position: relative; display: inline-block; width: 38px; height: 22px; flex: none; }
+.s3-usage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+}
+.s3-usage-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.s3-usage-flags {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+.s3-usage-flags b { color: var(--text-2); font-weight: 500; }
+.bar.warn > i { background: var(--warn); }
+@media (max-width: 820px) {
+  .s3-table th:nth-child(3) { min-width: 0; }
+}
+
+/* 窄屏：筛选分段条与统计卡自适应，页面不出现横向滚动 */
+.dl-toolbar .seg { max-width: 100%; overflow-x: auto; }
+@media (max-width: 560px) {
+  .dl-toolbar .seg { width: 100%; flex-wrap: wrap; height: auto; }
+  .dl-toolbar .seg-item { padding: 0 9px; font-size: 12px; }
+  .stat-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s3-usage { align-items: flex-start; flex-direction: column; }
+  .s3-usage-flags { flex-wrap: wrap; white-space: normal; gap: 6px 14px; }
+}
+
+/* 窄屏顶栏：允许自身横向滚动，避免把整页撑出横向滚动条 */
+@media (max-width: 720px) {
+  .topbar-inner { gap: 12px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .topbar-inner::-webkit-scrollbar { display: none; }
+}

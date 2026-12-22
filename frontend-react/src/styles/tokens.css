@@ -1,0 +1,51 @@
+/* ============================================================
+   设计令牌 —— 唯一允许出现魔法色值的地方
+   浅蓝 · 极简 · 扁平：无阴影、克制圆角(8px)、无渐变、无装饰性图标
+   ============================================================ */
+
+:root {
+  /* 品牌 */
+  --brand:        #2563a8;
+  --brand-dark:   #1a4c85;
+  --brand-soft:   #e8f1fa;
+  --brand-line:   #c5dcf2;
+
+  /* 背景 */
+  --bg:           #f6f8fb;
+  --surface:      #ffffff;
+  --surface-2:    #fafcfe;
+
+  /* 描边 */
+  --line:         #e4eaf2;
+  --line-strong:  #d3dce8;
+
+  /* 文字 */
+  --text:         #1b2430;
+  --text-2:       #5b6b80;
+  --text-3:       #93a1b3;
+
+  /* 语义色 */
+  --ok:           #2f7d5b;
+  --ok-soft:      #e8f4ee;
+  --warn:         #9a6b1a;
+  --warn-soft:    #fbf2e0;
+  --danger:       #b3453f;
+  --danger-soft:  #fbeceb;
+
+  /* 圆角 */
+  --radius:       8px;
+  --radius-sm:    6px;
+  --radius-lg:    10px;
+
+  /* 字体 */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 层级 —— 集中管理，避免各处乱写 z-index */
+  --z-subtitle:   1;
+  --z-danmaku:    2;
+  --z-topbar:     50;
+  --z-modal:      100;
+  --z-toast:      200;
+}

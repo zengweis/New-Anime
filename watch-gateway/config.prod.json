@@ -1,0 +1,16 @@
+{
+  "port": 18791,
+  "host_name": "acgn.help",
+  "watch_key": "CHANGE_ME_WATCH_KEY",
+  "php_api": {
+    "protocol": "https",
+    "host": "127.0.0.1",
+    "port": 443,
+    "servername": "watcroom.acgn.help",
+    "host_header": "watcroom.acgn.help",
+    "reject_unauthorized": true,
+    "origin_header": "https://acgn.help"
+  },
+  "empty_ttl_sec": 600,
+  "max_members": 24
+}

@@ -1,0 +1,29 @@
+{
+  "name": "anime-new-frontend",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "小橘动漫站前端 —— React 18 + TypeScript + Vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "playsvideo": "^0.4.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "overrides": {
+    "mediabunny": "github:kzahel/mediabunny#cd3cd2beb9c122dfa6fa89edbd7a73f2fa9df7a0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

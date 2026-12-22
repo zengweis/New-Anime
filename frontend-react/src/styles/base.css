@@ -1,0 +1,82 @@
+/* ============================================================
+   基础重置与排版
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   全站背景图
+   ------------------------------------------------------------
+   管理员可在后台指定一张背景图。这里用 body::before 而不是直接给 body
+   设 background-image，原因是需要一层半透明遮罩：
+
+     背景图（body::before，fixed 铺满）
+       → 遮罩（同元素的半透明背景色，由 --site-bg-mask 控制浓度）
+         → 内容（#root 在正常文档流里，天然在上层）
+
+   遮罩浓度默认 0.82：花哨的图会被压得很淡，正文依然清楚；
+   管理员调低它可以让背景更明显（代价是可读性）。
+   --site-bg-image 为空（未配置）时，::before 不渲染任何东西。
+   ============================================================ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: var(--site-bg-image, none);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  /* 用页面底色做遮罩：浓度由 JS 写入的 --site-bg-mask 决定 */
+  box-shadow: inset 0 0 0 100vmax rgba(246, 248, 251, var(--site-bg-mask, 0.82));
+}
+
+/*
+ * 有背景图时，卡片/顶栏的半透明白底会让背景隐约透出来，层次更自然。
+ * 没配背景图时保持原样（纯白），不受任何影响。
+ */
+html[data-has-bg] .card,
+html[data-has-bg] .anime-card,
+html[data-has-bg] .topbar {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+html[data-has-bg] .topbar {
+  backdrop-filter: blur(6px);
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { color: var(--brand-dark); }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 500; line-height: 1.35; }
+h1 { font-size: 20px; }
+h2 { font-size: 17px; }
+h3 { font-size: 15px; }
+h4 { font-size: 14px; }
+p  { margin: 0; }
+
+code {
+  font-family: var(--mono); font-size: .92em;
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 3px; padding: 1px 4px; color: var(--text-2);
+}
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cdd7e3; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #b6c3d3; }

@@ -1,0 +1,20 @@
+[Unit]
+Description=Watch-together realtime gateway (production, watcroom)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/watch-gateway
+ExecStart=/usr/bin/node /opt/watch-gateway/index.js
+Environment=WATCH_GW_CONFIG=/opt/watch-gateway/config.prod.json
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+StandardOutput=append:/var/log/watch-gateway-prod.log
+StandardError=append:/var/log/watch-gateway-prod.log
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

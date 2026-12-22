@@ -1,0 +1,9 @@
+{
+  "name": "watch-gateway",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "ws": "^8.18.1"
+  }
+}
