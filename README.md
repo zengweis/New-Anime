@@ -1,6 +1,7 @@
 # NewAnimeSYS
 
 自建番剧收集与播放系统。系统从 dmhy RSS 获取条目，按管理后台配置的规则匹配并交给 qBittorrent 下载；下载完成后同步剧集、处理媒体和字幕，并通过网页播放。对象存储（S3/R2）、用户、弹幕和管理后台也由本项目提供。
+readme破ai写的，我比较懒，详细看我博客吧tsunako.fun
 
 站点：<https://www.acgn.help>
 
